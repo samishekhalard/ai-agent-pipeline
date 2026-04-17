@@ -1,0 +1,115 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-agent-pipeline"
+version = "1.2.0"
+description = "Local-first AI document processing pipeline orchestrated by n8n."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "Sami Sheikh" }]
+keywords = ["n8n", "fastapi", "llm", "llama-cpp", "automation", "pipeline"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Framework :: FastAPI",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.urls]
+Homepage      = "https://github.com/samishekhalard/ai-agent-pipeline"
+Repository    = "https://github.com/samishekhalard/ai-agent-pipeline"
+Documentation = "https://github.com/samishekhalard/ai-agent-pipeline/tree/main/docs"
+Changelog     = "https://github.com/samishekhalard/ai-agent-pipeline/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+include = ["agent*"]
+
+# --------------------------------------------------------------------------- #
+# Ruff — linting + formatting
+# --------------------------------------------------------------------------- #
+[tool.ruff]
+line-length    = 100
+target-version = "py311"
+src            = ["agent", "tests", "examples", "scripts"]
+extend-exclude = [".venv", "models", "n8n"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+    "N",   # pep8-naming
+    "SIM", # flake8-simplify
+    "RUF", # ruff-specific
+]
+ignore = [
+    "E501", # line-length handled by formatter
+    "B008", # FastAPI `Depends()` defaults are a false positive
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["N802", "N806"]
+
+[tool.ruff.format]
+quote-style                = "double"
+indent-style               = "space"
+docstring-code-format      = true
+docstring-code-line-length = 88
+
+# --------------------------------------------------------------------------- #
+# mypy — static type checking
+# --------------------------------------------------------------------------- #
+[tool.mypy]
+python_version             = "3.11"
+files                      = ["agent"]
+warn_unused_configs        = true
+warn_unused_ignores         = true
+warn_redundant_casts        = true
+warn_return_any             = true
+check_untyped_defs          = true
+no_implicit_optional        = true
+disallow_untyped_defs       = true
+disallow_incomplete_defs    = true
+strict_equality             = true
+show_error_codes            = true
+pretty                      = true
+
+[[tool.mypy.overrides]]
+module = [
+    "llama_cpp",
+    "llama_cpp.*",
+    "psycopg_pool",
+    "redis",
+    "redis.*",
+    "sentence_transformers",
+    "sentence_transformers.*",
+]
+ignore_missing_imports = true
+
+# --------------------------------------------------------------------------- #
+# pytest
+# --------------------------------------------------------------------------- #
+[tool.pytest.ini_options]
+minversion    = "8.0"
+testpaths     = ["tests"]
+addopts       = "-ra --strict-markers --strict-config"
+python_files  = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+filterwarnings = [
+    "error",
+    "ignore::DeprecationWarning:pydantic.*",
+    "ignore::DeprecationWarning:httpx.*",
+]
+markers = [
+    "integration: tests that require a live Docker stack",
+]

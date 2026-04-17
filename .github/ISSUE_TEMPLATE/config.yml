@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://github.com/samishekhalard/ai-agent-pipeline/tree/main/docs
+    about: Architecture, API reference, n8n setup, and deployment guides.
+  - name: n8n community
+    url: https://community.n8n.io/
+    about: Questions about n8n itself (nodes, credentials, workflows).
