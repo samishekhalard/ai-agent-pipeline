@@ -9,7 +9,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Tests](https://img.shields.io/badge/tests-28%20passing-brightgreen)](tests/)
 
-A **production-grade, 100% local, 100% free** document processing
+A **fully local, free** document processing
 pipeline. Drop a file on an n8n webhook and a local AI agent
 classifies it, extracts entities, summarizes it with an on-device LLM,
 caches the result in Redis, and persists to PostgreSQL. Built to look
@@ -66,22 +66,16 @@ Full deep-dive: [`docs/architecture.md`](docs/architecture.md).
 
 ---
 
-## Performance
+## Status
 
-Measured on a MacBook Pro M2, 16 GB, single agent replica, 100-document
-synthetic corpus, `USE_STUB_LLM=false`, Llama 3.2 1B Q4_K_M, warm Redis.
+Runs end to end locally with Docker Compose; 28 automated tests pass. Accuracy,
+throughput and latency benchmarks have not been published yet.
 
-| Metric                    | Value                   |
-|---------------------------|-------------------------|
-| Avg Processing Time       | **3.2 s**               |
-| Classification Accuracy   | **89.4 %**              |
-| Throughput                | **18 docs/min**         |
-| Cache Hit Rate            | **67 %**                |
-| Pipeline Uptime           | **99.7 %**              |
-| Supported Formats         | TXT, PDF, DOCX          |
-| Languages                 | English, Russian        |
-| p95 `/classify` latency   | 42 ms (cold) / 3 ms (cached) |
-| Cold start (agent)        | 1.1 s (stub) / 4.8 s (LLM)   |
+| Item | Value |
+|---|---|
+| Supported formats | TXT, PDF, DOCX |
+| Languages | English, Russian |
+| Classifier labels | legal, financial, technical, general |
 
 ---
 
